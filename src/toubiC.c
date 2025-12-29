@@ -51,24 +51,25 @@ typedef struct {
     int screen_height;
 } toubiC_ide_t;
 
-static toubiC_ide_t g_ide;
+// static toubiC_ide_t g_ide;
 
 void print_usage(const char *program_name) {
-    printf("ToubiC: Turbo C 2.0-like Clang IDE v%s\n", VERSION);
-    printf("Usage: %s [OPTIONS]\n\n", program_name);
-    printf("Options:\n");
-    printf("  --mem SIZE        Simulate memory allocation (default: 512M)\n");
-    printf("  --diskimage FILE  Simulate disk image for file operations\n");
-    printf("  --iso FILE        Mount ISO file as virtual CD/DVD\n");
-    printf("  --arch ARCH       Target architecture (x86, arm, etc.)\n");
-    printf("  -h, --help        Show this help message\n");
-    printf("  -v, --version     Show version information\n\n");
-    printf("Interactive Mode:\n");
-    printf("  If no files are specified, ToubiC starts in interactive mode\n");
-    printf("  with a text-based menu system similar to Turbo C 2.0.\n\n");
-    printf("Examples:\n");
-    printf("  %s --mem 1G --arch x86\n", program_name);
-    printf("  %s --diskimage project.img --iso libs.iso\n", program_name);
+    fprintf(stdout, "ToubiC: Turbo C 2.0-like Clang IDE v%s\n", VERSION);
+    fprintf(stdout, "Usage: %s [OPTIONS]\n\n", program_name);
+    fprintf(stdout, "Options:\n");
+    fprintf(stdout, "  --mem SIZE        Simulate memory allocation (default: 512M)\n");
+    fprintf(stdout, "  --diskimage FILE  Simulate disk image for file operations\n");
+    fprintf(stdout, "  --iso FILE        Mount ISO file as virtual CD/DVD\n");
+    fprintf(stdout, "  --arch ARCH       Target architecture (x86, arm, etc.)\n");
+    fprintf(stdout, "  -h, --help        Show this help message\n");
+    fprintf(stdout, "  -v, --version     Show version information\n\n");
+    fprintf(stdout, "Interactive Mode:\n");
+    fprintf(stdout, "  If no files are specified, ToubiC starts in interactive mode\n");
+    fprintf(stdout, "  with a text-based menu system similar to Turbo C 2.0.\n\n");
+    fprintf(stdout, "Examples:\n");
+    fprintf(stdout, "  %s --mem 1G --arch x86\n", program_name);
+    fprintf(stdout, "  %s --diskimage project.img --iso libs.iso\n", program_name);
+    fflush(stdout);
 }
 
 int parse_arguments(int argc, char *argv[], toubiC_config_t *config) {
@@ -114,8 +115,9 @@ int parse_arguments(int argc, char *argv[], toubiC_config_t *config) {
                 print_usage(argv[0]);
                 return 0;
             case 'v':
-                printf("ToubiC version %s\n", VERSION);
-                printf("Built with mcc (Mini C Compiler) and AHTUI framework\n");
+                fprintf(stdout, "ToubiC version %s\n", VERSION);
+                fprintf(stdout, "Built with mcc (Mini C Compiler) and AHTUI framework\n");
+                fflush(stdout);
                 return 0;
             case '?':
                 fprintf(stderr, "Unknown option. Use --help for usage information.\n");
@@ -537,33 +539,38 @@ void run_ide_main_loop(toubiC_ide_t *ide) {
 }
 
 int main(int argc, char *argv[]) {
-    int parse_result = parse_arguments(argc, argv, &g_ide.config);
+    // Test basic output first
+    fprintf(stderr, "DEBUG: ToubiC starting...\n");
+    fflush(stderr);
+    
+    toubiC_ide_t ide;
+    int parse_result = parse_arguments(argc, argv, &ide.config);
     
     if (parse_result <= 0) {
         return parse_result == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
     }
     
-    printf("Starting ToubiC IDE...\n");
-    printf("Memory: %s, Architecture: %s\n", 
-           g_ide.config.memory_size, g_ide.config.architecture);
+    fprintf(stderr, "Starting ToubiC IDE...\n");
+    fprintf(stderr, "Memory: %s, Architecture: %s\n", 
+           ide.config.memory_size, ide.config.architecture);
     
-    if (strlen(g_ide.config.disk_image) > 0) {
-        printf("Disk Image: %s\n", g_ide.config.disk_image);
+    if (strlen(ide.config.disk_image) > 0) {
+        fprintf(stderr, "Disk Image: %s\n", ide.config.disk_image);
     }
     
-    if (strlen(g_ide.config.iso_file) > 0) {
-        printf("ISO File: %s\n", g_ide.config.iso_file);
+    if (strlen(ide.config.iso_file) > 0) {
+        fprintf(stderr, "ISO File: %s\n", ide.config.iso_file);
     }
     
     // Initialize the IDE
-    init_ide(&g_ide);
+    init_ide(&ide);
     
     // Run the main IDE loop
-    run_ide_main_loop(&g_ide);
+    run_ide_main_loop(&ide);
     
     // Cleanup
-    cleanup_ide(&g_ide);
+    cleanup_ide(&ide);
     
-    printf("ToubiC IDE terminated.\n");
+    fprintf(stderr, "ToubiC IDE terminated.\n");
     return EXIT_SUCCESS;
 }

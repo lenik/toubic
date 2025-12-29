@@ -1,3 +1,4 @@
+#define _GNU_SOURCE
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -68,7 +69,8 @@ static int execute_command(const char *command, char **output, char **errors) {
     unlink(temp_stdout);
     unlink(temp_stderr);
     
-    return WEXITSTATUS(status);
+    // Simple exit status check - return 0 for success, 1 for failure
+    return (status == 0) ? 0 : 1;
 }
 
 static compile_error_t* parse_error_line(const char *error_line) {

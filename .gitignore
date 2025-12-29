@@ -1,0 +1,114 @@
+# Build directories
+builddir/
+build/
+_build/
+
+# Compiled Object files
+*.o
+*.obj
+
+# Precompiled Headers
+*.gch
+*.pch
+
+# Compiled Dynamic libraries
+*.so
+*.dylib
+*.dll
+
+# Fortran module files
+*.mod
+*.smod
+
+# Compiled Static libraries
+*.lai
+*.la
+*.a
+*.lib
+
+# Executables
+*.exe
+*.out
+*.app
+
+# Debug files
+*.dSYM/
+*.su
+*.idb
+*.pdb
+
+# Kernel Module Compile Results
+*.mod*
+*.cmd
+.tmp_versions/
+modules.order
+Module.symvers
+Mkfile.old
+dkms.conf
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Meson specific
+meson-logs/
+meson-private/
+.mesonpy-*
+
+# Test outputs
+*.log
+*.trs
+test-suite.log
+
+# Backup files
+*.bak
+*.backup
+*~
+
+# Temporary files
+*.tmp
+*.temp
+
+# Core dumps
+core
+core.*
+
+# Generated documentation
+doc/html/
+doc/latex/
+
+# Package files
+*.tar.gz
+*.zip
+*.7z
+
+# Local configuration
+.env
+.local
+
+# Binary outputs (project specific)
+toubiC
+toubiC_broken
+toubiC_simple
+debug_main
+minimal_test
+simple_main
+test_printf
+test_sample
+ahcon
+ahtui
+mcc
+hello
+output.txt
